@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Console home</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#9fe8ff}a:hover{color:#ffffff}
+button{font-family:inherit;cursor:pointer}
+.orb{position:absolute;border-radius:50%;opacity:.14;pointer-events:none;animation:float 9s ease-in-out infinite alternate}
+@keyframes float{from{transform:translate(0,0)}to{transform:translate(60px,-110px)}}
+.dots{position:absolute;inset:-64px;pointer-events:none;background-image:radial-gradient(rgba(159,232,255,.2) 2px,transparent 2.5px);background-size:32px 32px;animation:dots 6s linear infinite}
+@keyframes dots{from{transform:translate(0,0)}to{transform:translate(32px,32px)}}
+.intro{animation:intro 1.4s ease-out both}
+@keyframes intro{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+.screen{animation:rise .5s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.load{width:320px;height:24px;border-radius:12px;background:#363d55;overflow:hidden}
+.load span{display:block;height:100%;background:#9fe8ff;transform-origin:left;animation:fill 4s linear both}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ring{position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-180px 0 0 -120px;box-sizing:border-box;border:3px solid #9fe8ff;border-radius:50%;opacity:0;pointer-events:none;animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{opacity:.6;transform:scale(.3)}to{opacity:0;transform:scale(3)}}
+.glow{animation:glow 1.6s ease-in-out 1.4s infinite alternate}
+@keyframes glow{from{text-shadow:0 0 0 rgba(159,232,255,0)}to{text-shadow:0 0 32px rgba(159,232,255,.9)}}
+.spin{position:relative;width:24px;height:24px;flex:none;animation:spin 1.4s cubic-bezier(.65,0,.35,1) infinite}
+.spin i{position:absolute;width:14px;height:14px;animation:morph 1.4s ease-in-out infinite}
+.spin i:nth-child(1){left:0;top:0;background:#26a3e3}
+.spin i:nth-child(2){right:0;bottom:0;background:#f2392b;animation-delay:-.7s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes morph{0%,100%{border-radius:3px;transform:scale(1)}50%{border-radius:50%;transform:scale(.7)}}
+.bounce{display:flex;gap:10px}
+.bounce i{width:12px;height:12px;border-radius:50%;background:#9fe8ff;animation:bounce 1s ease-in-out infinite}
+.bounce i:nth-child(2){animation-delay:.15s}.bounce i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-12px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.orb,.dots,.intro,.screen,.load span,.ring,.glow,.spin,.spin i{animation:none}}
+.wp{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:#10131c}
+.wp::before,.wp::after{content:'';position:absolute;inset:-50%}
+.wp-circles::before{background:radial-gradient(circle at 20% 30%,rgba(59,79,208,.4) 0 7%,transparent 7.4%),radial-gradient(circle at 70% 60%,rgba(139,47,134,.35) 0 11%,transparent 11.4%),radial-gradient(circle at 45% 80%,rgba(19,122,120,.4) 0 5%,transparent 5.4%),radial-gradient(circle at 85% 25%,rgba(159,232,255,.35) 0 3.5%,transparent 3.9%);animation:wpfloat 9s ease-in-out infinite alternate}
+.wp-circles::after{background-image:radial-gradient(rgba(159,232,255,.2) 2px,transparent 2.5px);background-size:32px 32px;animation:dots 6s linear infinite}
+@keyframes wpfloat{from{transform:translateY(6%)}to{transform:translateY(-6%)}}
+.wp-aurora{background:#07101f}
+.wp-aurora::before{background:linear-gradient(120deg,rgba(0,255,170,.45),rgba(0,120,255,.4) 45%,rgba(160,60,255,.45));filter:blur(40px);animation:aurora 12s ease-in-out infinite alternate}
+.wp-aurora::after{background:radial-gradient(ellipse at 30% 40%,rgba(0,255,200,.3),transparent 50%);animation:aurora 9s ease-in-out infinite alternate-reverse}
+@keyframes aurora{from{transform:translateX(-10%) rotate(-6deg)}to{transform:translateX(10%) rotate(8deg)}}
+.wp-stars{background:radial-gradient(ellipse at 50% 100%,#1a2250,#05060f)}
+.wp-stars::before{background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 80px,#fff,transparent),radial-gradient(2px 2px at 130px 20px,#cfe6ff,transparent),radial-gradient(1px 1px at 50px 120px,#fff,transparent);background-size:160px 160px;animation:twinkle 2.5s ease-in-out infinite alternate}
+.wp-stars::after{background-image:radial-gradient(2px 2px at 60px 60px,#fff3c0,transparent),radial-gradient(1.5px 1.5px at 180px 150px,#fff,transparent);background-size:260px 260px;animation:drift 40s linear infinite}
+@keyframes twinkle{from{opacity:.35}to{opacity:1}}
+@keyframes drift{to{transform:translate(-260px,-260px)}}
+.wp-ocean{background:linear-gradient(#04204a,#0a5c8f)}
+.wp-ocean::before{background:repeating-linear-gradient(100deg,transparent 0 60px,rgba(255,255,255,.08) 60px 120px);animation:slide 8s linear infinite}
+.wp-ocean::after{background:repeating-linear-gradient(80deg,transparent 0 90px,rgba(120,200,255,.1) 90px 180px);animation:slide 14s linear infinite reverse}
+@keyframes slide{to{transform:translateX(180px)}}
+.wp-neon{background:#0b0720}
+.wp-neon::before{background-image:linear-gradient(rgba(255,61,240,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(79,195,255,.5) 1px,transparent 1px);background-size:48px 48px;animation:gridmove 2s linear infinite}
+.wp-neon::after{inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(255,61,240,.45),transparent 60%)}
+@keyframes gridmove{to{background-position:0 48px}}
+.wp-sunset{background:linear-gradient(#2a1b5c,#c2398a 55%,#ff9a3c)}
+.wp-sunset::before{inset:0;background:radial-gradient(circle at 50% 62%,#ffe08a 0 9%,rgba(255,200,100,.35) 10%,transparent 30%)}
+.wp-space{background:radial-gradient(circle at 30% 30%,#1b2a6b,#05060f 60%)}
+.wp-space::before{inset:0;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 80px,#fff,transparent),radial-gradient(1px 1px at 50px 120px,#cfe6ff,transparent);background-size:140px 140px;opacity:.8}
+.wp-forest{background:linear-gradient(#0b2a1c,#1f6b3a)}
+.wp-forest::before{inset:0;background:radial-gradient(ellipse at 70% 10%,rgba(210,255,160,.35),transparent 55%)}
+@media (prefers-reduced-motion:reduce){.wp::before,.wp::after{animation:none!important}}
+.mi:hover{background:#2a3350!important}
+.pick{transition:background .15s,border-color .15s,transform .15s}
+.pick:hover{background:#2a3350!important;border-color:#9fe8ff!important;transform:translateY(-3px)}
+button:focus-visible{outline:3px solid #ffffff;outline-offset:3px}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; box-sizing: border-box; padding: 40px 64px; display: flex; flex-direction: column; gap: 32px; background: #10131c; color: #f2f4fa; font-family: Inter, sans-serif; overflow: hidden; position: relative; isolation: isolate">
+  <div aria-hidden="true" class="wp {{ wpClass }}" style="z-index: -1"></div>
+  <sc-if value="{{ wpIsCustom }}" hint-placeholder-val="{{ false }}">
+    <img aria-hidden="true" alt="" src="{{ wpCustom }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1">
+  </sc-if>
+  <sc-if value="{{ isIntro }}" hint-placeholder-val="{{ false }}">
+    <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px">
+      <div class="intro" style="display: flex; flex-direction: column; align-items: center; gap: 16px">
+        <img src="./assets/c062d5183784d98de2037bce98871ade.png" alt="Console logo" style="width: 260px; height: 260px; object-fit: contain; display: block">
+      </div>
+      <div aria-hidden="true" style="display: flex; align-items: center; gap: 16px">
+        <div class="spin"><i></i><i></i></div>
+        <div class="load"><span></span></div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ signedOut }}" hint-placeholder-val="{{ false }}">
+    <div class="screen" style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px">
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px">Who is playing?</h1>
+      <div style="width: 648px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px">
+        <sc-for list="{{ profiles }}" as="u" hint-placeholder-count="3">
+          <button class="pick" onClick="{{ u.signIn }}" style="box-sizing: border-box; width: 100%; padding: 28px 16px; border: 2px solid #363d55; border-radius: 16px; background: #1b2030; color: #f2f4fa; display: flex; flex-direction: column; align-items: center; gap: 16px; font-size: 20px; font-weight: 600">
+            <span aria-hidden="true" style="width: 96px; height: 96px; border-radius: 50%; background: {{ u.color }}; display: flex; align-items: center; justify-content: center; font-size: 40px">{{ u.initial }}</span>
+            <span>{{ u.name }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="width: 648px; display: flex; align-items: center; gap: 16px; font-size: 16px; color: #b8bfd3">
+        <span aria-hidden="true" style="flex-grow: 1; height: 1px; background: #363d55"></span>
+        <span>Or continue with</span>
+        <span aria-hidden="true" style="flex-grow: 1; height: 1px; background: #363d55"></span>
+      </div>
+      <div style="width: 648px; display: flex; justify-content: center">
+        <sc-for list="{{ accounts }}" as="a" hint-placeholder-count="1">
+          <button class="pick" onClick="{{ a.signIn }}" style="box-sizing: border-box; min-width: 280px; height: 56px; padding: 0 24px; border: 2px solid #363d55; border-radius: 12px; background: #1b2030; color: #f2f4fa; font-size: 18px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 12px"><span style="width: 34px; height: 34px; border-radius: 8px; background: #ffffff; display: flex; align-items: center; justify-content: center; flex: none"><img src="{{ a.logo }}" alt="" style="width: 20px; height: 20px; object-fit: contain"></span><span>{{ a.label }}</span></button>
+        </sc-for>
+      </div>
+      <sc-if value="{{ hasAuthError }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="width: 648px; box-sizing: border-box; padding: 12px 16px; border: 1px solid #ffb347; border-radius: 10px; background: #1b2030; color: #ffd9a0; font-size: 14px; text-align: center; line-height: 1.4">{{ authError }}</div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ signedIn }}" hint-placeholder-val="{{ true }}">
+  <div style="display: flex; align-items: center; justify-content: space-between">
+    <nav aria-label="Main menu" style="display: flex; align-items: center; gap: 12px">
+      <button onClick="{{ goGames }}" aria-label="Go to Games" style="width: 48px; height: 48px; padding: 0; border: 0; background: transparent; margin-right: 8px"><img src="./assets/c062d5183784d98de2037bce98871ade.png" alt="" style="width: 48px; height: 48px; object-fit: contain; display: block"></button>
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+        <button onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="min-height: 48px; padding: 0 28px; border: 0; border-radius: 10px; font-size: 18px; font-weight: 600; background: {{ t.bg }}; color: {{ t.fg }}">{{ t.label }}</button>
+      </sc-for>
+    </nav>
+    <div style="display: flex; align-items: center; gap: 16px; font-size: 18px; color: #b8bfd3"><span>{{ user }} · {{ clock }}</span><div style="position: relative">
+      <button onClick="{{ toggleMenu }}" aria-label="Account menu" aria-expanded="{{ menuOpen }}" style="width: 48px; height: 48px; padding: 0; border: 2px solid #ffffff; border-radius: 50%; background: {{ avColor }}; color: #ffffff; font-size: 20px; font-weight: 600; overflow: hidden"><sc-if value="{{ hasPic }}" hint-placeholder-val="{{ false }}"><img src="{{ avatarSrc }}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></sc-if><sc-if value="{{ noPic }}" hint-placeholder-val="{{ true }}">{{ initial }}</sc-if></button>
+      <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; right: 0; top: 60px; z-index: 5; width: 260px; box-sizing: border-box; padding: 8px; border: 2px solid #363d55; border-radius: 14px; background: #1b2030; display: flex; flex-direction: column; gap: 4px">
+          <sc-for list="{{ menuItems }}" as="m" hint-placeholder-count="4">
+            <button class="mi" onClick="{{ m.act }}" style="min-height: 48px; padding: 0 16px; border: 0; border-radius: 8px; background: transparent; color: #f2f4fa; font-size: 17px; font-weight: 600; text-align: left">{{ m.label }}</button>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+    </div>
+  </div>
+
+  <sc-if value="{{ isGames }}" hint-placeholder-val="{{ true }}">
+    <div class="screen" style="display: flex; flex-direction: column; gap: 28px">
+      <div style="height: 270px; box-sizing: border-box; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 12px; background: {{ game.color }}">
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 52px">{{ game.name }}</h1>
+        <div style="font-size: 18px">{{ game.info }}</div>
+        <button onClick="{{ play }}" style="min-height: 48px; padding: 0 36px; border: 0; border-radius: 12px; background: #ffffff; color: #10131c; font-size: 18px; font-weight: 600">{{ playLabel }}</button>
+      </div>
+      <h2 style="margin: 0; font-size: 20px">Your games</h2>
+      <div style="display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 20px">
+        <sc-for list="{{ games }}" as="g" hint-placeholder-count="5">
+          <button onClick="{{ g.pick }}" aria-pressed="{{ g.on }}" style="height: 190px; box-sizing: border-box; padding: 18px; border: 4px solid {{ g.ring }}; border-radius: 16px; background: {{ g.color }}; transform: {{ g.lift }}; transition: transform .2s ease; color: #ffffff; display: flex; align-items: flex-end; text-align: left; font-size: 20px; font-weight: 600">{{ g.name }}</button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isStore }}" hint-placeholder-val="{{ false }}">
+    <div class="screen" style="display: flex; flex-direction: column; gap: 24px">
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px">Store</h1>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+        <sc-for list="{{ store }}" as="d" hint-placeholder-count="3">
+          <div style="border-radius: 16px; background: #1b2030; overflow: hidden; display: flex; flex-direction: column">
+            <div style="height: 220px; box-sizing: border-box; padding: 22px; display: flex; align-items: flex-end; font-size: 28px; font-weight: 600; background: {{ d.color }}">{{ d.name }}</div>
+            <div style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
+              <div style="font-size: 18px; color: #b8bfd3">{{ d.info }}</div>
+              <button onClick="{{ d.buy }}" style="min-height: 48px; border: 0; border-radius: 10px; background: #ffffff; color: #10131c; font-size: 18px; font-weight: 600">{{ d.action }}</button>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="font-size: 16px; color: #b8bfd3">Demo store: sample prices, no payment is taken.</div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isFriends }}" hint-placeholder-val="{{ false }}">
+    <div class="screen" style="display: flex; flex-direction: column; gap: 14px">
+      <h1 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 36px">Friends</h1>
+      <sc-for list="{{ friends }}" as="f" hint-placeholder-count="5">
+        <div style="display: flex; align-items: center; gap: 20px; padding: 14px 24px; border-radius: 16px; background: #1b2030">
+          <div style="width: 52px; height: 52px; border-radius: 50%; background: {{ f.color }}; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 600">{{ f.initial }}</div>
+          <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 4px">
+            <div style="font-size: 20px; font-weight: 600">{{ f.name }}</div>
+            <div style="font-size: 16px; color: #b8bfd3">{{ f.status }}</div>
+          </div>
+          <button onClick="{{ f.invite }}" style="min-height: 48px; width: 140px; border: 2px solid #9fe8ff; border-radius: 12px; background: transparent; color: #9fe8ff; font-size: 16px; font-weight: 600">{{ f.action }}</button>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isAssistant }}" hint-placeholder-val="{{ false }}">
+    <div class="screen" style="display: flex; flex-direction: column; gap: 16px; max-width: 880px">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px">{{ aiTitle }}</h1>
+        <sc-if value="{{ aiOn }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 10px; background: #1b2030; font-size: 16px; color: #b8bfd3"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{ dot }}"></span><span>{{ status }}</span></div>
+        </sc-if>
+      </div>
+      <sc-if value="{{ aiOn }}" hint-placeholder-val="{{ true }}">
+        <div aria-live="polite" style="height: 284px; box-sizing: border-box; padding: 24px; border-radius: 16px; background: #1b2030; display: flex; flex-direction: column-reverse; gap: 12px; overflow-y: auto; font-size: 18px">
+          <sc-if value="{{ typing }}" hint-placeholder-val="{{ false }}">
+            <div style="align-self: flex-start; padding: 12px 20px; border-radius: 16px; background: #10131c; color: #b8bfd3">...</div>
+          </sc-if>
+          <sc-for list="{{ msgs }}" as="m" hint-placeholder-count="3">
+            <div style="align-self: {{ m.align }}; max-width: 640px; padding: 12px 20px; border-radius: 16px; background: {{ m.bg }}; line-height: 1.5">{{ m.text }}</div>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 12px">
+          <input type="text" value="{{ draft }}" onInput="{{ onDraft }}" onKeyDown="{{ onKey }}" placeholder="Ask {{ aiName }}" aria-label="Message" style="flex-grow: 1; min-height: 48px; box-sizing: border-box; padding: 0 16px; border: 2px solid #9fe8ff; border-radius: 10px; background: #10131c; color: #f2f4fa; font-size: 16px; font-family: inherit">
+          <button onClick="{{ send }}" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 10px; background: #9fe8ff; color: #10131c; font-size: 16px; font-weight: 600">Send</button>
+        </div>
+        <sc-if value="{{ aiSuggest }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-wrap: wrap; gap: 12px">
+            <sc-for list="{{ prompts }}" as="p" hint-placeholder-count="4">
+              <button onClick="{{ p.ask }}" style="min-height: 40px; padding: 0 16px; border: 2px solid #9fe8ff; border-radius: 10px; background: transparent; color: #f2f4fa; font-size: 16px; font-weight: 600">{{ p.q }}</button>
+            </sc-for>
+          </div>
+        </sc-if>
+      </sc-if>
+      <sc-if value="{{ aiOff }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; border-radius: 16px; background: #1b2030; font-size: 18px">
+          <div>The assistant is turned off. You can turn it back on any time.</div>
+          <button onClick="{{ aiTurnOn }}" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 10px; background: #9fe8ff; color: #10131c; font-size: 16px; font-weight: 600">Turn on</button>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ breakDue }}" hint-placeholder-val="{{ false }}">
+    <div role="alert" style="position: absolute; left: 50%; bottom: 24px; margin-left: -340px; width: 680px; box-sizing: border-box; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 16px 20px; border: 2px solid #9fe8ff; border-radius: 16px; background: #1b2030">
+      <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #ffb347; flex: none"></span>
+      <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 4px"><div style="font-size: 18px; font-weight: 600">Time for a break</div><div style="font-size: 14px; color: #b8bfd3">{{ breakText }}</div></div>
+      <button onClick="{{ takeBreak }}" style="min-height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: #9fe8ff; color: #10131c; font-size: 16px; font-weight: 600; white-space: nowrap">Take a break</button>
+      <button onClick="{{ snoozeBreak }}" style="min-height: 40px; padding: 0 16px; border: 2px solid #9fe8ff; border-radius: 10px; background: transparent; color: #f2f4fa; font-size: 16px; font-weight: 600; white-space: nowrap">In 10 min</button>
+    </div>
+  </sc-if>
+  <sc-if value="{{ isAccount }}" hint-placeholder-val="{{ false }}">
+    <div class="screen" style="display: flex; flex-direction: column; gap: 18px; max-width: 800px">
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px">Account profile</h1>
+      <div style="display: flex; align-items: center; gap: 24px; padding: 24px; border-radius: 16px; background: #1b2030">
+        <div aria-hidden="true" style="width: 96px; height: 96px; border-radius: 50%; background: {{ avColor }}; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 600; overflow: hidden"><sc-if value="{{ hasPic }}" hint-placeholder-val="{{ false }}"><img src="{{ avatarSrc }}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></sc-if><sc-if value="{{ noPic }}" hint-placeholder-val="{{ true }}">{{ initial }}</sc-if></div>
+        <label style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; color: #b8bfd3">Display name
+          <input type="text" value="{{ user }}" onInput="{{ setName }}" style="min-height: 48px; width: 360px; box-sizing: border-box; padding: 0 16px; border: 2px solid #4a5270; border-radius: 10px; background: #10131c; color: #f2f4fa; font-size: 20px; font-family: inherit">
+        </label>
+      </div>
+      <div style="display: flex; justify-content: space-between; padding: 18px 24px; border-radius: 16px; background: #1b2030; font-size: 20px"><span style="font-weight: 600">Friend code</span><span style="color: #b8bfd3">PL-4821 (sample)</span></div>
+      <div style="display: flex; justify-content: space-between; padding: 18px 24px; border-radius: 16px; background: #1b2030; font-size: 20px"><span style="font-weight: 600">Games installed</span><span style="color: #b8bfd3">Console library</span></div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isWallpaper }}" hint-placeholder-val="{{ false }}">
+    <div class="screen" style="display: flex; flex-direction: column; gap: 12px">
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px">Change wallpaper</h1>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+        <span style="font-size: 16px; color: #b8bfd3">Your interests</span>
+        <sc-for list="{{ interests }}" as="i" hint-placeholder-count="5">
+          <button onClick="{{ i.pick }}" aria-pressed="{{ i.on }}" style="min-height: 44px; padding: 0 18px; border: 2px solid #363d55; border-radius: 10px; background: {{ i.bg }}; color: {{ i.fg }}; font-size: 16px; font-weight: 600">{{ i.name }}</button>
+        </sc-for>
+        <button onClick="{{ animOnly.pick }}" aria-pressed="{{ animOnly.on }}" style="min-height: 44px; padding: 0 18px; border: 2px solid #9fe8ff; border-radius: 10px; background: {{ animOnly.bg }}; color: {{ animOnly.fg }}; font-size: 16px; font-weight: 600">Animated only</button>
+      </div>
+      <div style="display: flex; gap: 14px; overflow-x: auto; padding: 4px 4px 10px">
+        <sc-for list="{{ wpList }}" as="w" hint-placeholder-count="8">
+          <button onClick="{{ w.pick }}" aria-pressed="{{ w.on }}" style="flex: none; width: 200px; padding: 0; border: 3px solid {{ w.ring }}; border-radius: 14px; overflow: hidden; background: #1b2030; color: #f2f4fa; text-align: left">
+            <div style="position: relative; height: 112px; overflow: hidden">
+              <div aria-hidden="true" class="wp {{ w.cls }}"></div>
+              <sc-if value="{{ w.custom }}" hint-placeholder-val="{{ false }}">
+                <img alt="" src="{{ w.src }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+              </sc-if>
+            </div>
+            <div style="padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 600"><span>{{ w.name }}</span><span style="font-size: 14px; color: #9fe8ff">{{ w.tag }}</span></div>
+          </button>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px 24px; border-radius: 16px; background: #1b2030">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <div style="font-size: 20px; font-weight: 600">Custom wallpaper from USB</div>
+            <div style="font-size: 16px; color: #b8bfd3">{{ usbWMsg }}</div>
+          </div>
+          <sc-if value="{{ usbWIdle }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ usbWStart }}" style="min-height: 48px; padding: 0 20px; border: 2px solid #9fe8ff; border-radius: 10px; background: transparent; color: #9fe8ff; font-size: 16px; font-weight: 600">Connect USB drive</button>
+          </sc-if>
+          <sc-if value="{{ usbWEject }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ usbWClose }}" style="min-height: 48px; padding: 0 20px; border: 2px solid #363d55; border-radius: 10px; background: #10131c; color: #f2f4fa; font-size: 16px; font-weight: 600">Eject</button>
+          </sc-if>
+        </div>
+        <sc-if value="{{ usbWShow }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+            <sc-for list="{{ wpFiles }}" as="u" hint-placeholder-count="4">
+              <button onClick="{{ u.pick }}" style="width: 136px; padding: 6px; border: 2px solid #4a5270; border-radius: 10px; background: #10131c; color: #f2f4fa; font-size: 14px; display: flex; flex-direction: column; align-items: center; gap: 6px"><img src="{{ u.src }}" alt="" style="width: 112px; height: 63px; border-radius: 6px; display: block"><span>{{ u.name }}</span></button>
+            </sc-for>
+            <label style="position: relative; min-height: 48px; padding: 0 20px; border: 2px dashed #9fe8ff; border-radius: 10px; color: #9fe8ff; font-size: 16px; font-weight: 600; display: flex; align-items: center">Browse other files
+              <input type="file" accept="image/*" onChange="{{ onWpFile }}" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer">
+            </label>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isPicture }}" hint-placeholder-val="{{ false }}">
+    <div class="screen" style="display: flex; flex-direction: column; gap: 14px">
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px">Profile picture</h1>
+      <div style="display: flex; gap: 28px; align-items: flex-start">
+        <div style="flex: none; display: flex; flex-direction: column; gap: 10px; align-items: center">
+          <div style="width: 400px; height: 400px; border-radius: 24px; overflow: hidden; background: radial-gradient(circle at 50% 30%, #2f3a5c, #10131c); border: 2px solid #363d55">
+            <img src="{{ bigSrc }}" alt="{{ caption }}" style="width: 100%; height: 100%; display: block">
+          </div>
+          <div style="font-size: 16px; color: #b8bfd3">{{ caption }}</div>
+        </div>
+        <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+          <div style="font-size: 16px; color: #b8bfd3">Characters</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px">
+            <sc-for list="{{ faces }}" as="f" hint-placeholder-count="13">
+              <button class="face" onClick="{{ f.pick }}" aria-label="{{ f.name }}" aria-pressed="{{ f.on }}" style="width: 64px; height: 64px; padding: 0; border: 4px solid {{ f.ring }}; border-radius: 50%; overflow: hidden; background: transparent"><img src="{{ f.src }}" alt="" style="width: 100%; height: 100%; display: block"></button>
+            </sc-for>
+          </div>
+          <div style="font-size: 16px; color: #b8bfd3">Or choose a picture color</div>
+          <div style="display: flex; gap: 14px">
+            <sc-for list="{{ avColors }}" as="c" hint-placeholder-count="6">
+              <button onClick="{{ c.pick }}" aria-label="{{ c.name }}" aria-pressed="{{ c.on }}" style="width: 56px; height: 56px; padding: 0; border: 4px solid {{ c.ring }}; border-radius: 50%; background: {{ c.hex }}"></button>
+            </sc-for>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px 24px; border-radius: 16px; background: #1b2030">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+              <div style="display: flex; flex-direction: column; gap: 2px">
+                <div style="font-size: 20px; font-weight: 600">Import from USB</div>
+                <div style="font-size: 16px; color: #b8bfd3">{{ usbMsg }}</div>
+              </div>
+              <sc-if value="{{ usbIdle }}" hint-placeholder-val="{{ true }}">
+                <button onClick="{{ usbStart }}" style="min-height: 48px; padding: 0 20px; border: 2px solid #9fe8ff; border-radius: 10px; background: transparent; color: #9fe8ff; font-size: 16px; font-weight: 600">Connect USB drive</button>
+              </sc-if>
+              <sc-if value="{{ usbEject }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ usbClose }}" style="min-height: 48px; padding: 0 20px; border: 2px solid #363d55; border-radius: 10px; background: #10131c; color: #f2f4fa; font-size: 16px; font-weight: 600">Eject</button>
+              </sc-if>
+            </div>
+            <sc-if value="{{ usbShow }}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+                <sc-for list="{{ files }}" as="u" hint-placeholder-count="4">
+                  <button onClick="{{ u.pick }}" style="width: 128px; padding: 6px; border: 2px solid #4a5270; border-radius: 10px; background: #10131c; color: #f2f4fa; font-size: 14px; display: flex; flex-direction: column; align-items: center; gap: 6px"><img src="{{ u.src }}" alt="" style="width: 56px; height: 56px; border-radius: 6px; display: block"><span>{{ u.name }}</span></button>
+                </sc-for>
+                <label style="position: relative; min-height: 48px; padding: 0 20px; border: 2px dashed #9fe8ff; border-radius: 10px; color: #9fe8ff; font-size: 16px; font-weight: 600; display: flex; align-items: center">Browse other files
+                  <input type="file" accept="image/*" onChange="{{ onFile }}" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer">
+                </label>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isController }}" hint-placeholder-val="{{ false }}">
+    <div class="screen" style="display: flex; flex-direction: column; gap: 18px; max-width: 800px">
+      <div style="display: flex; align-items: center; gap: 16px">
+        <button onClick="{{ closeCtl }}" style="min-height: 48px; padding: 0 18px; border: 2px solid #363d55; border-radius: 10px; background: #1b2030; color: #f2f4fa; font-size: 16px; font-weight: 600">Back</button>
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px">Controller options</h1>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; padding: 20px 24px; border-radius: 16px; background: #1b2030">
+        <sc-for list="{{ ctlSliders }}" as="r" hint-placeholder-count="3">
+          <label style="display: flex; align-items: center; gap: 20px; min-height: 48px; font-size: 20px; font-weight: 600">
+            <span style="width: 230px">{{ r.label }}</span>
+            <input type="range" min="0" max="100" value="{{ r.val }}" onInput="{{ r.set }}" style="flex-grow: 1; accent-color: #9fe8ff; height: 32px">
+            <span style="width: 56px; text-align: right; color: #b8bfd3">{{ r.shown }}</span>
+          </label>
+        </sc-for>
+      </div>
+      <div style="font-size: 16px; color: #b8bfd3">Controller light color</div>
+      <div style="display: flex; align-items: center; gap: 14px">
+        <sc-for list="{{ lights }}" as="c" hint-placeholder-count="6">
+          <button onClick="{{ c.pick }}" aria-label="{{ c.name }}" aria-pressed="{{ c.on }}" style="width: 52px; height: 52px; padding: 0; border: 4px solid {{ c.ring }}; border-radius: 50%; background: {{ c.hex }}"></button>
+        </sc-for>
+      </div>
+      <div aria-hidden="true" style="height: 14px; max-width: 420px; border-radius: 7px; background: {{ light }}; box-shadow: 0 0 28px {{ light }}"></div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isTime }}" hint-placeholder-val="{{ false }}">
+    <div class="screen" style="display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; align-items: center; gap: 16px">
+        <button onClick="{{ closeTm }}" style="min-height: 48px; padding: 0 18px; border: 2px solid #363d55; border-radius: 10px; background: #1b2030; color: #f2f4fa; font-size: 16px; font-weight: 600">Back</button>
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px">Time zones</h1>
+        <div style="flex-grow: 1"></div>
+        <sc-for list="{{ fmts }}" as="f" hint-placeholder-count="2">
+          <button onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="min-height: 48px; padding: 0 20px; border: 2px solid #363d55; border-radius: 10px; background: {{ f.bg }}; color: {{ f.fg }}; font-size: 16px; font-weight: 600">{{ f.name }}</button>
+        </sc-for>
+      </div>
+      <div style="font-size: 16px; color: #b8bfd3">Choose where you live. The console clock follows it.</div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; overflow-y: auto; padding: 4px">
+        <sc-for list="{{ zones }}" as="z" hint-placeholder-count="10">
+          <button onClick="{{ z.pick }}" aria-pressed="{{ z.on }}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 18px; border: 3px solid {{ z.ring }}; border-radius: 14px; background: {{ z.bg }}; color: {{ z.fg }}; text-align: left">
+            <span style="font-size: 20px; font-weight: 700">{{ z.city }}</span>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700">{{ z.time }}</span>
+            <span style="font-size: 14px; opacity: .8">{{ z.day }} · {{ z.sub }}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isSound }}" hint-placeholder-val="{{ false }}">
+    <div class="screen" style="display: flex; flex-direction: column; gap: 18px; max-width: 800px">
+      <div style="display: flex; align-items: center; gap: 16px">
+        <button onClick="{{ closeSnd }}" style="min-height: 48px; padding: 0 18px; border: 2px solid #363d55; border-radius: 10px; background: #1b2030; color: #f2f4fa; font-size: 16px; font-weight: 600">Back</button>
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px">Sound options</h1>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; padding: 20px 24px; border-radius: 16px; background: #1b2030">
+        <sc-for list="{{ sliders }}" as="r" hint-placeholder-count="3">
+          <label style="display: flex; align-items: center; gap: 20px; min-height: 48px; font-size: 20px; font-weight: 600">
+            <span style="width: 100px">{{ r.label }}</span>
+            <input type="range" min="0" max="100" value="{{ r.val }}" onInput="{{ r.set }}" style="flex-grow: 1; accent-color: #9fe8ff; height: 32px">
+            <span style="width: 56px; text-align: right; color: #b8bfd3">{{ r.shown }}</span>
+          </label>
+        </sc-for>
+      </div>
+      <div style="font-size: 16px; color: #b8bfd3">Sound style</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <sc-for list="{{ modes }}" as="m" hint-placeholder-count="6">
+          <button onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="min-height: 48px; padding: 0 24px; border: 2px solid #363d55; border-radius: 10px; background: {{ m.bg }}; color: {{ m.fg }}; font-size: 18px; font-weight: 600">{{ m.name }}</button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isNetwork }}" hint-placeholder-val="{{ false }}">
+    <div class="screen" style="display: flex; flex-direction: column; gap: 14px; max-width: 800px">
+      <div style="display: flex; align-items: center; gap: 16px">
+        <button onClick="{{ closeNet }}" style="min-height: 48px; padding: 0 18px; border: 2px solid #363d55; border-radius: 10px; background: #1b2030; color: #f2f4fa; font-size: 16px; font-weight: 600">Back</button>
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px">Wi-Fi networks</h1>
+      </div>
+      <sc-if value="{{ netOff }}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 24px; border-radius: 16px; background: #1b2030; font-size: 20px">Network is off. Go back and turn it on to see available networks.</div>
+      </sc-if>
+      <sc-if value="{{ netOn }}" hint-placeholder-val="{{ true }}">
+        <div style="font-size: 16px; color: #b8bfd3">Available networks</div>
+        <sc-for list="{{ networks }}" as="n" hint-placeholder-count="4">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; border-radius: 16px; background: #1b2030">
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <div style="font-size: 20px; font-weight: 600">{{ n.name }}</div>
+              <div style="font-size: 16px; color: #b8bfd3">{{ n.status }}</div>
+            </div>
+            <button onClick="{{ n.act }}" style="min-height: 48px; width: 150px; border: 2px solid #9fe8ff; border-radius: 10px; background: {{ n.bg }}; color: {{ n.fg }}; font-size: 16px; font-weight: 600">{{ n.label }}</button>
+          </div>
+        </sc-for>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isBluetooth }}" hint-placeholder-val="{{ false }}">
+    <div class="screen" style="display: flex; flex-direction: column; gap: 14px; max-width: 800px">
+      <div style="display: flex; align-items: center; gap: 16px">
+        <button onClick="{{ closeBt }}" style="min-height: 48px; padding: 0 18px; border: 2px solid #363d55; border-radius: 10px; background: #1b2030; color: #f2f4fa; font-size: 16px; font-weight: 600">Back</button>
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px">Bluetooth devices</h1>
+      </div>
+      <sc-if value="{{ btOff }}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 24px; border-radius: 16px; background: #1b2030; font-size: 20px">Bluetooth is off. Go back and turn it on to see nearby devices.</div>
+      </sc-if>
+      <sc-if value="{{ btOn }}" hint-placeholder-val="{{ true }}">
+        <div style="font-size: 16px; color: #b8bfd3">Available devices nearby</div>
+        <sc-for list="{{ devices }}" as="d" hint-placeholder-count="5">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; border-radius: 16px; background: #1b2030">
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <div style="font-size: 20px; font-weight: 600">{{ d.name }}</div>
+              <div style="font-size: 16px; color: #b8bfd3">{{ d.status }}</div>
+            </div>
+            <button onClick="{{ d.act }}" style="min-height: 48px; width: 150px; border: 2px solid #9fe8ff; border-radius: 10px; background: {{ d.bg }}; color: {{ d.fg }}; font-size: 16px; font-weight: 600">{{ d.label }}</button>
+          </div>
+        </sc-for>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
+    <div class="screen" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+      <h1 style="grid-column: 1 / -1; margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 36px">Settings</h1>
+      <sc-for list="{{ settings }}" as="s" hint-placeholder-count="4">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; border-radius: 16px; background: #1b2030">
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <div style="font-size: 20px; font-weight: 600">{{ s.name }}</div>
+            <div style="font-size: 16px; color: #b8bfd3">{{ s.help }}</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px">
+          <sc-if value="{{ s.more }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ s.openBt }}" style="white-space: nowrap; min-height: 48px; padding: 0 16px; border: 2px solid #9fe8ff; border-radius: 10px; background: transparent; color: #9fe8ff; font-size: 16px; font-weight: 600">{{ s.moreLabel }}</button>
+          </sc-if>
+          <sc-if value="{{ s.hasToggle }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ s.toggle }}" aria-label="{{ s.name }}" aria-pressed="{{ s.on }}" style="min-height: 48px; width: 96px; border: 0; border-radius: 10px; font-size: 16px; font-weight: 600; background: {{ s.bg }}; color: {{ s.fg }}">{{ s.state }}</button>
+          </sc-if>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#9fe8ff"},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  static SAVED = ['off', 'vib', 'stick', 'trig', 'light', 'vol', 'bass', 'treble', 'mode', 'tz', 'h12', 'wp', 'wpCustom', 'wpInterest', 'wpAnimOnly', 'avFace', 'avPhoto', 'avColor', 'devs', 'nets', 'aiName', 'aiTone', 'aiBreaks', 'aiEvery', 'aiLen', 'aiSuggest', 'aiVoice', 'aiMemory', 'chat'];
+  loadSaved() { try { const raw = localStorage.getItem('console-settings-v1'); if (raw) { const o = JSON.parse(raw); const pick = {}; Component.SAVED.forEach((k) => { if (k in o) pick[k] = o[k]; }); this.lastSaved = raw; this.setState(pick); } } catch (e) {} }
+  getCloudSnapshot() {
+    const s = this.state;
+    const settings = {};
+    ['off', 'vib', 'stick', 'trig', 'light', 'vol', 'bass', 'treble', 'mode', 'tz', 'h12', 'wpInterest', 'wpAnimOnly', 'devs', 'nets', 'aiName', 'aiTone', 'aiBreaks', 'aiEvery', 'aiLen', 'aiSuggest', 'aiVoice', 'aiMemory'].forEach((k) => {
+      settings[k] = s[k];
+    });
+    return {
+      displayName: s.user || 'Player',
+      avatarColor: s.avColor,
+      avatarFace: s.avFace,
+      wallpaper: s.wp === 'custom' ? 'circles' : s.wp,
+      settings,
+      downloads: s.downloads || {},
+      chat: s.aiMemory ? (s.chat || []).slice(-30) : [],
+    };
+  }
+  scheduleCloudSave() {
+    if (!this.state.authUid || window.parent === window) return;
+    const payload = this.getCloudSnapshot();
+    const raw = JSON.stringify(payload);
+    if (raw === this.lastCloudSaved) return;
+    clearTimeout(this.cloudSaveTimer);
+    this.cloudSaveTimer = setTimeout(() => {
+      this.lastCloudSaved = raw;
+      window.parent.postMessage({ type: 'CONSOLE_SAVE_STATE', payload }, window.location.origin);
+    }, 1200);
+  }
+  componentDidUpdate() {
+    try {
+      const o = {};
+      Component.SAVED.forEach((k) => { o[k] = this.state[k]; });
+      o.chat = this.state.aiMemory ? (this.state.chat || []).slice(-30) : [];
+      const raw = JSON.stringify(o);
+      if (raw !== this.lastSaved) {
+        localStorage.setItem('console-settings-v1', raw);
+        this.lastSaved = raw;
+      }
+    } catch (e) {}
+    this.scheduleCloudSave();
+  }
+  componentDidMount() {
+    this.loadSaved();
+    this.introTimer = setTimeout(() => this.setState({ intro: false }), 4000);
+    this.clockTimer = setInterval(() => this.setState({ now: Date.now() }), 1000);
+    this.onHostMessage = (event) => {
+      if (event.origin !== window.location.origin) return;
+      const msg = event.data;
+      if (!msg || typeof msg !== 'object') return;
+      if (msg.type === 'CONSOLE_AUTH_STATE') {
+        if (!msg.user) {
+          this.setState({ authUid: null, authBusy: null, authError: null });
+          return;
+        }
+        const cs = msg.consoleState || {};
+        const prof = cs.profile || {};
+        const patch = {
+          authUid: msg.user.uid,
+          authBusy: null,
+          authError: null,
+          intro: false,
+          user: prof.displayName || msg.user.displayName || msg.user.email || 'Player',
+        };
+        if (prof.avatarColor) patch.avColor = prof.avatarColor;
+        if ('avatarFace' in prof) patch.avFace = prof.avatarFace;
+        if (prof.wallpaper) patch.wp = prof.wallpaper;
+        if (prof.settings && typeof prof.settings === 'object') {
+          Object.assign(patch, prof.settings);
+        }
+        if (cs.downloads && typeof cs.downloads === 'object') {
+          patch.downloads = cs.downloads;
+        }
+        if (Array.isArray(cs.chat)) {
+          patch.chat = cs.chat;
+        }
+        this.setState(patch, () => {
+          this.lastCloudSaved = JSON.stringify(this.getCloudSnapshot());
+        });
+      } else if (msg.type === 'CONSOLE_AUTH_ERROR') {
+        this.setState({
+          authBusy: null,
+          authError: msg.message || 'Sign-in failed. Please try again.',
+        });
+      }
+    };
+    window.addEventListener('message', this.onHostMessage);
+    if (window.parent !== window) {
+      window.parent.postMessage({ type: 'CONSOLE_READY' }, window.location.origin);
+    }
+  }
+  componentWillUnmount() {
+    clearTimeout(this.introTimer);
+    clearInterval(this.clockTimer);
+    clearTimeout(this.cloudSaveTimer);
+    if (this.onHostMessage) window.removeEventListener('message', this.onHostMessage);
+  }
+  state = { now: Date.now(), started: Date.now(), lastBreak: Date.now(), snooze: 0, chat: [], draft: '', typing: false, aiName: 'Nova', aiTone: 'Friendly', aiBreaks: true, aiEvery: 60, aiLen: 5, aiSuggest: true, aiVoice: false, aiMemory: true, authUid: null, authBusy: null, authError: null, avFace: null, avPhoto: null, usb: 'idle', wp: 'circles', wpCustom: null, wpInterest: 'All', wpAnimOnly: false, usbW: 'idle', menu: false, avColor: '#2b3a8f', intro: true, tab: 'Games', game: 0, playing: null, invited: {}, asked: null, user: null, bt: false, devs: {}, net: false, nets: {}, snd: false, ctl: false, tm: false, tz: 'auto', h12: true, vib: 60, stick: 50, trig: 50, light: '#2b6df0', vol: 70, bass: 50, treble: 50, mode: 'Standard', downloads: {}, off: { 'Dark screen saver': true } };
+  renderVals() {
+    const accent = this.props.accent ?? '#9fe8ff';
+    const s = this.state;
+    const catalog = [
+      ['Sky Harbor', 'Flying adventure', '₹999', '#34508f'],
+      ['Pixel Rally', 'Arcade racing', '₹499', '#6b3a8a'],
+      ['Deep Reef', 'Ocean exploration', '₹799', '#14605f']
+    ];
+    const store = catalog.map(([name, info, price, color]) => {
+      const status = s.downloads[name];
+      return { name, info: info + ' · ' + price, color, action: status === 'done' ? 'Installed' : status ? 'Downloading…' : 'Buy and download', buy: () => {
+        if (this.state.downloads[name]) return;
+        this.setState((p) => ({ downloads: { ...p.downloads, [name]: 'busy' } }));
+        setTimeout(() => this.setState((p) => ({ downloads: { ...p.downloads, [name]: 'done' } })), 2500);
+      } };
+    });
+    const installed = catalog.filter(([name]) => s.downloads[name] === 'done').map(([name, info, price, color]) => [name, info + ' · not played yet', color]);
+    const games = [
+      ['Star Drift', 'Space racing · 12 hours played', '#2b3a8f'],
+      ['Moss Kingdom', 'Adventure · 31 hours played', '#1f5c45'],
+      ['Neon Alley', 'Street fighting · 5 hours played', '#7a2366'],
+      ['Frost Peak', 'Snowboarding · 8 hours played', '#1d5670'],
+      ['Ember Siege', 'Strategy · 20 hours played', '#8a3a1c']
+    ].concat(installed).map(([name, info, color], i) => ({ name, info, color, on: i === s.game, lift: i === s.game ? 'translateY(-14px)' : 'translateY(0)', ring: i === s.game ? accent : 'transparent', pick: () => this.setState({ game: i }) }));
+    const friends = [
+      ['Asha', 'Online · playing Star Drift', '#2b3a8f'],
+      ['Ravi', 'Online · in the menu', '#1f5c45'],
+      ['Mei', 'Online · playing Frost Peak', '#7a2366'],
+      ['Leo', 'Offline', '#4a5066']
+    ].map(([name, status, color]) => ({ name, status, color, initial: name[0], action: s.invited[name] ? 'Invited' : 'Invite', invite: () => this.setState({ invited: { ...s.invited, [name]: true } }) }));
+    const settings = [
+      ['Bluetooth', 'Connect headsets and controllers'],
+      ['Network', 'Wi-Fi and internet connection'],
+      ['Sound', 'Menu and game audio'],
+      ['Notifications', 'Friend requests and invites'],
+      ['Controller', 'Vibration, light color and joystick'],
+      ['Time', 'Time zone and clock format'],
+      ['Dark screen saver', 'Dim the screen when idle']
+    ].map(([name, help]) => {
+      const on = !s.off[name];
+      return { name, help, on, hasToggle: name !== 'Controller' && name !== 'Time', more: ['Bluetooth', 'Network', 'Sound', 'Controller', 'Time'].includes(name), moreLabel: name === 'Network' ? 'Available networks' : name === 'Sound' ? 'Sound options' : name === 'Controller' ? 'Controller options' : name === 'Time' ? 'Time zones' : 'Devices', openBt: () => this.setState(name === 'Bluetooth' ? { bt: true } : name === 'Network' ? { net: true } : name === 'Sound' ? { snd: true } : name === 'Time' ? { tm: true } : { ctl: true }), state: on ? 'On' : 'Off', bg: on ? accent : '#363d55', fg: on ? '#10131c' : '#ffffff', toggle: () => this.setState({ off: { ...s.off, [name]: on } }) };
+    });
+    const zoneDefs = [['auto', 'This console', 'Device time'], ['Asia/Kolkata', 'Delhi', 'India'], ['America/New_York', 'New York', 'USA'], ['America/Los_Angeles', 'Los Angeles', 'USA'], ['America/Sao_Paulo', 'São Paulo', 'Brazil'], ['Europe/London', 'London', 'UK'], ['Europe/Paris', 'Paris', 'France'], ['Asia/Dubai', 'Dubai', 'UAE'], ['Asia/Singapore', 'Singapore', 'Singapore'], ['Asia/Tokyo', 'Tokyo', 'Japan'], ['Australia/Sydney', 'Sydney', 'Australia']];
+    const zones = zoneDefs.map(([id, city, country]) => {
+      const tzo = id === 'auto' ? undefined : id; const d = new Date(s.now); const on = s.tz === id;
+      let off = ''; try { off = (new Intl.DateTimeFormat('en-US', { timeZone: tzo, timeZoneName: 'shortOffset' }).formatToParts(d).find((p) => p.type === 'timeZoneName') || {}).value || ''; } catch (e) {}
+      return { city, sub: country + (off ? ' · ' + off : ''), time: d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: s.h12, timeZone: tzo }), day: d.toLocaleDateString('en-US', { weekday: 'short', timeZone: tzo }), on, bg: on ? accent : '#1b2030', fg: on ? '#10131c' : '#f2f4fa', ring: on ? '#ffffff' : '#363d55', pick: () => this.setState({ tz: id }) };
+    });
+    const fmts = [['12-hour', true], ['24-hour', false]].map(([name, v]) => ({ name, on: s.h12 === v, bg: s.h12 === v ? accent : '#1b2030', fg: s.h12 === v ? '#10131c' : '#f2f4fa', pick: () => this.setState({ h12: v }) }));
+    const tabs = ['Games', 'Store', 'Friends', 'Assistant', 'Settings'].map((label) => ({ label, on: s.tab === label, bg: s.tab === label ? accent : '#1b2030', fg: s.tab === label ? '#10131c' : '#f2f4fa', pick: () => this.setState({ tab: label, bt: false, net: false, snd: false, ctl: false, tm: false, menu: false }) }));
+    const OL = "stroke='#0b0d14' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'";
+    const svg = (bg, body) => 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='${bg}'/><circle cx='50' cy='44' r='46' fill='rgba(255,255,255,.12)'/>${body}</svg>`);
+    const base = (suit, skin) => `<path d='M6 100 Q8 74 50 72 Q92 74 94 100Z' fill='${suit}' ${OL}/><rect x='42' y='60' width='16' height='16' fill='${skin}' ${OL}/>`;
+    const headS = (skin) => `<ellipse cx='50' cy='44' rx='25' ry='27' fill='${skin}' ${OL}/>`;
+    const eyeS = (x, y, iris) => `<ellipse cx='${x}' cy='${y}' rx='5.5' ry='7' fill='#fff' ${OL}/><ellipse cx='${x}' cy='${y + 1}' rx='3.8' ry='5.5' fill='${iris}'/><ellipse cx='${x}' cy='${y + 1.5}' rx='2' ry='3.2' fill='#10131c'/><circle cx='${x - 1.5}' cy='${y - 1.5}' r='1.4' fill='#fff'/>`;
+    const brow = (x1, y1, x2, y2, c) => `<line x1='${x1}' y1='${y1}' x2='${x2}' y2='${y2}' stroke='${c || '#10131c'}' stroke-width='3' stroke-linecap='round'/>`;
+    const cheeks = `<circle cx='33' cy='57' r='4' fill='#ff8fa3' opacity='.6'/><circle cx='67' cy='57' r='4' fill='#ff8fa3' opacity='.6'/>`;
+    const grinS = `<path d='M36 61 Q50 78 64 61Z' fill='#8a1c1c' ${OL}/><path d='M38 61.6 Q50 69 62 61.6Z' fill='#fff'/>`;
+    const SK = '#f3b98d';
+    const art = [
+      // 0 Sunny Scout
+      `${base('#ff7a1a', SK)}${headS(SK)}${eyeS(40, 52, '#2b8fd0')}${eyeS(60, 52, '#2b8fd0')}${grinS}${cheeks}<circle cx='34' cy='50' r='.9' fill='#b5754a'/><circle cx='37' cy='53' r='.9' fill='#b5754a'/><circle cx='63' cy='53' r='.9' fill='#b5754a'/><circle cx='66' cy='50' r='.9' fill='#b5754a'/><path d='M24 40 Q24 10 50 10 Q76 10 76 40 Q50 33 24 40Z' fill='#ffd21f' ${OL}/><ellipse cx='50' cy='40' rx='30' ry='5' fill='#ffa000' ${OL}/>`,
+      // 1 Fox Raider
+      `<path d='M20 30 L18 2 L42 16Z' fill='#f2802a' ${OL}/><path d='M80 30 L82 2 L58 16Z' fill='#f2802a' ${OL}/><path d='M24 22 L24 10 L34 17Z' fill='#ff9cb0'/><path d='M76 22 L76 10 L66 17Z' fill='#ff9cb0'/><ellipse cx='50' cy='42' rx='31' ry='32' fill='#f2802a' ${OL}/>${base('#1d6b6b', '#f6c9a4')}${headS('#f6c9a4')}<ellipse cx='50' cy='58' rx='14' ry='9' fill='#fff' ${OL}/><ellipse cx='50' cy='53' rx='3' ry='2.3' fill='#10131c'/><path d='M34 47 Q40 38 46 47' stroke='#10131c' stroke-width='3' fill='none' stroke-linecap='round'/><path d='M54 47 Q60 38 66 47' stroke='#10131c' stroke-width='3' fill='none' stroke-linecap='round'/><path d='M43 60 Q50 67 57 60' stroke='#10131c' stroke-width='2.5' fill='none' stroke-linecap='round'/>${cheeks}`,
+      // 2 Skull Reaper
+      `<ellipse cx='50' cy='42' rx='32' ry='34' fill='#15161d' ${OL}/>${base('#15161d', '#e9e4d3')}<path d='M2 84 L10 56 L24 78Z' fill='#9aa0b0' ${OL}/><path d='M98 84 L90 56 L76 78Z' fill='#9aa0b0' ${OL}/><ellipse cx='50' cy='44' rx='25' ry='27' fill='#e9e4d3' ${OL}/><ellipse cx='39' cy='46' rx='7.5' ry='8.5' fill='#10131c'/><ellipse cx='61' cy='46' rx='7.5' ry='8.5' fill='#10131c'/><circle cx='39' cy='47' r='2.8' fill='#ff2a2a'/><circle cx='61' cy='47' r='2.8' fill='#ff2a2a'/>${brow(31, 35, 45, 40, '#10131c')}${brow(69, 35, 55, 40, '#10131c')}<path d='M50 52 L46 60 L54 60Z' fill='#10131c'/><rect x='36' y='64' width='28' height='9' rx='2' fill='#10131c'/><path d='M40 64 V73 M45 64 V73 M50 64 V73 M55 64 V73 M60 64 V73' stroke='#e9e4d3' stroke-width='2'/><path d='M62 24 L58 34 L63 38' stroke='#10131c' stroke-width='1.6' fill='none'/>`,
+      // 3 Street Boss
+      `${base('#23252e', '#c98d63')}<path d='M42 72 L50 92 L58 72Z' fill='#fff' ${OL}/><path d='M48 78 L52 78 L53 96 L50 99 L47 96Z' fill='#c0392b' ${OL}/><path d='M32 72 Q50 92 68 72' stroke='#ffc83a' stroke-width='3' fill='none'/>${headS('#c98d63')}<path d='M27 44 L73 44 L71 54 Q64 58 58 54 L54 48 L46 48 L42 54 Q36 58 29 54Z' fill='#050608' ${OL}/><path d='M33 47 L39 47 M60 47 L66 47' stroke='#cfe0ff' stroke-width='1.6'/>${brow(30, 37, 44, 41)}${brow(70, 37, 56, 41)}<path d='M41 65 Q52 70 61 62' stroke='#10131c' stroke-width='2.5' fill='none' stroke-linecap='round'/><path d='M30 52 L34 62' stroke='#8c4f36' stroke-width='1.6'/><path d='M24 40 Q22 12 50 12 Q78 12 76 40 Q70 25 50 25 Q30 25 24 40Z' fill='#0f0f12' ${OL}/><path d='M36 18 Q56 4 74 22 Q58 16 36 22Z' fill='#0f0f12' ${OL}/>`,
+      // 4 Scrapper
+      `${base('#6e5a48', '#e0a87a')}<ellipse cx='84' cy='80' rx='13' ry='9' fill='#7a7f8a' ${OL}/><path d='M28 72 Q50 86 72 72 L72 78 Q50 92 28 78Z' fill='#c0392b' ${OL}/>${headS('#e0a87a')}${eyeS(40, 52, '#6b8f3a')}${eyeS(60, 52, '#6b8f3a')}${grinS}<ellipse cx='34' cy='60' rx='3.5' ry='2' fill='#3a2a20' opacity='.7'/><ellipse cx='66' cy='54' rx='2.5' ry='1.6' fill='#3a2a20' opacity='.7'/><path d='M24 42 Q23 10 50 10 Q77 10 76 42 Q50 34 24 42Z' fill='#8a5a3c' ${OL}/><rect x='24' y='30' width='52' height='4' fill='#3a2a20'/><circle cx='40' cy='32' r='7' fill='#c08a2e' ${OL}/><circle cx='60' cy='32' r='7' fill='#c08a2e' ${OL}/><circle cx='40' cy='32' r='4' fill='#7fe9ff'/><circle cx='60' cy='32' r='4' fill='#7fe9ff'/>`,
+      // 5 Undead Medic
+      `${base('#8a919b', '#9bb87a')}${headS('#9bb87a')}<path d='M26 36 L22 14 L34 26 L38 6 L46 24 L54 4 L60 24 L70 8 L72 28 L80 16 L76 38 Q50 28 26 36Z' fill='#1b1b22' ${OL}/>${brow(30, 40, 45, 45)}${brow(70, 40, 55, 45)}<ellipse cx='39' cy='50' rx='7' ry='7.5' fill='#10131c'/><ellipse cx='61' cy='50' rx='7' ry='7.5' fill='#10131c'/><circle cx='39' cy='50' r='3' fill='#d8ff3a'/><circle cx='61' cy='50' r='3' fill='#d8ff3a'/><ellipse cx='50' cy='65' rx='13' ry='8' fill='#10131c' ${OL}/><path d='M40 60 L43 66 L46 60Z M54 60 L57 66 L60 60Z' fill='#fff'/><path d='M42 71 L44 66 L46 71Z M54 71 L56 66 L58 71Z' fill='#fff'/><path d='M62 52 L72 56' stroke='#10131c' stroke-width='1.6'/><path d='M64 51 L65 58 M67 52 L68 59 M70 54 L71 60' stroke='#10131c' stroke-width='1.4'/><ellipse cx='32' cy='62' rx='4' ry='3' fill='#a01818'/><ellipse cx='46' cy='90' rx='9' ry='5' fill='#a01818'/>`,
+      // 6 Silver Mage
+      `<path d='M18 44 Q14 6 50 6 Q86 6 82 44 L90 94 Q72 76 72 52 L28 52 Q28 76 10 94Z' fill='#dfe6f5' ${OL}/>${base('#1b2347', '#fbe0cc')}<rect x='38' y='62' width='24' height='14' fill='#1b2347' ${OL}/>${headS('#fbe0cc')}${eyeS(40, 52, '#8a4bd8')}${eyeS(60, 52, '#8a4bd8')}${brow(33, 42, 45, 43, '#9aa7c4')}${brow(67, 42, 55, 43, '#9aa7c4')}<path d='M45 63 Q50 67 55 63' stroke='#10131c' stroke-width='2' fill='none' stroke-linecap='round'/><path d='M24 40 Q26 12 50 12 Q74 12 76 40 L68 30 L62 46 L52 30 L44 46 L36 30 L30 46Z' fill='#dfe6f5' ${OL}/><circle cx='76' cy='54' r='2.8' fill='#ffc83a' ${OL}/>`,
+      // 7 Teal Brawler
+      `${base('#2b3a8f', '#f3b98d')}<path d='M30 72 Q50 84 70 72 L70 78 Q50 90 30 78Z' fill='#fff' ${OL}/>${headS('#f3b98d')}${eyeS(40, 52, '#13353a')}${eyeS(60, 52, '#13353a')}${brow(31, 41, 46, 45, '#0f6a63')}${brow(69, 41, 54, 45, '#0f6a63')}<path d='M40 62 Q50 74 60 62Z' fill='#8a1c1c' ${OL}/><path d='M42 62.5 Q50 67 58 62.5Z' fill='#fff'/><path d='M24 40 L16 18 L30 26 L32 4 L42 20 L50 0 L58 20 L68 4 L70 26 L84 18 L76 40 Q50 30 24 40Z' fill='#1fc7b6' ${OL}/><rect x='24' y='32' width='52' height='4' fill='#3a2a20'/><circle cx='39' cy='30' r='6.5' fill='#ffa000' ${OL}/><circle cx='61' cy='30' r='6.5' fill='#ffa000' ${OL}/><circle cx='39' cy='30' r='3.5' fill='#fff3c0'/><circle cx='61' cy='30' r='3.5' fill='#fff3c0'/>`,
+      // 8 Crimson Ronin
+      `${base('#1d5670', '#e8b890')}<path d='M42 72 L34 100 M58 72 L66 100' stroke='#fff' stroke-width='5' fill='none'/>${headS('#e8b890')}<circle cx='50' cy='8' r='8' fill='#c4202e' ${OL}/><path d='M24 42 Q22 12 50 12 Q78 12 76 42 L68 30 L62 44 L52 30 L44 44 L36 30 L30 44Z' fill='#c4202e' ${OL}/>${eyeS(40, 53, '#ffb02e')}${eyeS(60, 53, '#ffb02e')}<path d='M32 46 Q40 42 48 46 L48 49 Q40 47 32 49Z' fill='#e8b890' ${OL}/><path d='M52 46 Q60 42 68 46 L68 49 Q60 47 52 49Z' fill='#e8b890' ${OL}/><path d='M34 40 L46 60' stroke='#8c3a2e' stroke-width='2'/>${brow(31, 38, 46, 41)}${brow(69, 38, 54, 41)}<line x1='45' y1='65' x2='55' y2='65' stroke='#10131c' stroke-width='2.5' stroke-linecap='round'/>`,
+      // 9 Sea Captain
+      `<path d='M14 40 Q8 60 16 66 Q22 52 24 40Z' fill='#5a3a22' ${OL}/><path d='M86 40 Q92 60 84 66 Q78 52 76 40Z' fill='#5a3a22' ${OL}/>${base('#c0392b', '#f0b48a')}<circle cx='40' cy='88' r='2.4' fill='#ffc83a'/><circle cx='60' cy='88' r='2.4' fill='#ffc83a'/><path d='M28 72 Q50 84 72 72 L72 78 Q50 90 28 78Z' fill='#2a7fd4' ${OL}/>${headS('#f0b48a')}${eyeS(40, 54, '#7a4a22')}${eyeS(60, 54, '#7a4a22')}${brow(32, 42, 46, 43, '#5a3a22')}${brow(68, 42, 54, 43, '#5a3a22')}<path d='M35 62 Q50 82 65 62Z' fill='#8a1c1c' ${OL}/><path d='M37 62.5 Q50 70 63 62.5Z' fill='#fff'/><circle cx='75' cy='56' r='2.6' fill='#ffc83a' ${OL}/><path d='M26 38 Q28 8 50 8 Q72 8 74 38 Q50 30 26 38Z' fill='#15161d' ${OL}/><path d='M6 38 L50 18 L94 38 L76 42 Q50 32 24 42Z' fill='#15161d' ${OL}/><path d='M74 20 Q92 6 90 26 Q84 16 74 24Z' fill='#fff' ${OL}/>`,
+      // 10 Sky Hero
+      `${base('#ffffff', '#f7c9a6')}<path d='M38 72 L50 100 L62 72Z' fill='#2a7fd4' ${OL}/>${headS('#f7c9a6')}<path d='M26 42 Q50 36 74 42 L74 54 Q62 60 56 52 L44 52 Q38 60 26 54Z' fill='#2a7fd4' ${OL}/><ellipse cx='39' cy='47' rx='5.5' ry='4.5' fill='#fff'/><ellipse cx='61' cy='47' rx='5.5' ry='4.5' fill='#fff'/><circle cx='39' cy='47' r='2.2' fill='#10131c'/><circle cx='61' cy='47' r='2.2' fill='#10131c'/><path d='M40 62 Q50 72 60 62Z' fill='#8a1c1c' ${OL}/><path d='M42 62.5 Q50 66.5 58 62.5Z' fill='#fff'/><path d='M24 40 Q22 10 50 10 Q78 10 76 40 L70 28 L64 38 L56 24 L48 38 L40 26 L34 38 L28 30Z' fill='#cfe6ff' ${OL}/><path d='M48 38 L56 24 L58 36Z' fill='#2a7fd4'/>`,
+      // 11 Flame Monk
+      `${base('#b8321f', '#e8b890')}<path d='M30 72 Q50 84 70 72 L70 77 Q50 89 30 77Z' fill='#ffc83a' ${OL}/><circle cx='34' cy='84' r='3' fill='#5a3a22'/><circle cx='42' cy='88' r='3' fill='#5a3a22'/><circle cx='50' cy='90' r='3' fill='#5a3a22'/><circle cx='58' cy='88' r='3' fill='#5a3a22'/><circle cx='66' cy='84' r='3' fill='#5a3a22'/><ellipse cx='25' cy='46' rx='4' ry='7' fill='#e8b890' ${OL}/><ellipse cx='75' cy='46' rx='4' ry='7' fill='#e8b890' ${OL}/>${headS('#e8b890')}<ellipse cx='50' cy='24' rx='3.6' ry='4.6' fill='#ff3a2a' ${OL}/>${brow(31, 39, 46, 40)}${brow(69, 39, 54, 40)}<path d='M33 52 Q40 44 47 52' stroke='#10131c' stroke-width='3' fill='none' stroke-linecap='round'/><path d='M53 52 Q60 44 67 52' stroke='#10131c' stroke-width='3' fill='none' stroke-linecap='round'/><path d='M44 63 Q50 68 56 63' stroke='#10131c' stroke-width='2.5' fill='none' stroke-linecap='round'/>`,
+      // 12 Death (original character)
+      `${base('#1a1630', '#dfe8f5')}<path d='M36 74 Q50 88 64 74' stroke='#ffc83a' stroke-width='2.5' fill='none'/><circle cx='22' cy='90' r='1.3' fill='#fff'/><circle cx='34' cy='96' r='1' fill='#fff'/><circle cx='70' cy='92' r='1.4' fill='#fff'/><circle cx='80' cy='84' r='1' fill='#fff'/>${headS('#dfe8f5')}<ellipse cx='40' cy='50' rx='7.5' ry='8.5' fill='#10131c'/><ellipse cx='60' cy='50' rx='7.5' ry='8.5' fill='#10131c'/><ellipse cx='40' cy='50' rx='4' ry='5.5' fill='#e8fbff'/><ellipse cx='60' cy='50' rx='4' ry='5.5' fill='#e8fbff'/>${brow(30, 38, 46, 43)}${brow(70, 38, 54, 43)}<path d='M42 65 Q50 62 58 65' stroke='#10131c' stroke-width='2.2' fill='none' stroke-linecap='round'/><path d='M34 60 L37 64 M66 60 L63 64' stroke='#7a8aa8' stroke-width='1.6'/><path d='M24 38 Q18 14 32 20 Q30 4 44 14 Q50 0 56 14 Q70 4 68 20 Q82 14 76 38 Q50 28 24 38Z' fill='#4fc3ff' ${OL}/><path d='M36 28 Q34 16 44 22 Q50 12 56 22 Q66 16 64 28 Q50 24 36 28Z' fill='#bdeaff'/><circle cx='50' cy='33' r='2.8' fill='#ffc83a' ${OL}/>`
+    ];
+    const faceDefs = [
+      ['Sunny Scout', '#2a7fd4', art[0]], ['Fox Raider', '#1f8a6a', art[1]], ['Skull Reaper', '#4a1a2a', art[2]], ['Street Boss', '#2a2f45', art[3]],
+      ['Scrapper', '#b86a1a', art[4]], ['Undead Medic', '#3a5a2a', art[5]], ['Silver Mage', '#3a2a6a', art[6]], ['Teal Brawler', '#1d6a72', art[7]],
+      ['Crimson Ronin', '#5a1a24', art[8]], ['Sea Captain', '#1d4a7a', art[9]], ['Sky Hero', '#2a5a9a', art[10]], ['Flame Monk', '#7a3a1a', art[11]], ['Death', '#1a1f3a', art[12]]
+    ];
+    const moods = ['Happy', 'Happy', 'Deadly', 'Deadly', 'Happy', 'Deadly', 'Anime style', 'Anime style', 'Anime style', 'Anime style', 'Anime style', 'Anime style', 'Deadly'];
+    const faces = faceDefs.map(([name, bg, body], i) => ({ name, src: svg(bg, body), on: s.avFace === i && !s.avPhoto, ring: s.avFace === i && !s.avPhoto ? '#ffffff' : 'transparent', pick: () => this.setState({ avFace: i, avPhoto: null }) }));
+    const avatarSrc = s.avPhoto || (s.avFace !== null ? faces[s.avFace].src : '');
+    const vIdx = s.avFace !== null ? s.avFace : (this.viewIdx || 0); this.viewIdx = vIdx;
+    const sampleFiles = [['photo1.jpg', '#f5a21b', '#f2392b'], ['game-shot.png', '#26a3e3', '#2b3a8f'], ['trip.jpg', '#22b45a', '#1d5670'], ['wallpaper.png', '#8b4bd8', '#ff3df0']].map(([name, a, b]) => {
+      const uri = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${a}'/><stop offset='1' stop-color='${b}'/></linearGradient></defs><rect width='100' height='100' fill='url(#g)'/><circle cx='50' cy='42' r='18' fill='rgba(255,255,255,.65)'/><rect x='22' y='66' width='56' height='24' rx='12' fill='rgba(255,255,255,.65)'/></svg>`);
+      return { name, src: uri, pick: () => { if (this.state.usb !== 'ready') return; this.setState({ usb: 'upl' }); setTimeout(() => this.setState({ avPhoto: uri, avFace: null, usb: 'ready' }), 1200); } };
+    });
+    const usbMsgs = { idle: 'Plug in a USB drive to pick a photo from it', scan: 'Looking for USB drive…', ready: 'USB DRIVE found. Choose a file.', upl: 'Uploading to console…' };
+    const wps = [['circles', 'Floating circles', ['Gaming', 'Abstract'], true], ['aurora', 'Aurora', ['Nature', 'Abstract'], true], ['stars', 'Starfield', ['Space'], true], ['ocean', 'Ocean waves', ['Nature'], true], ['neon', 'Neon grid', ['Gaming'], true], ['sunset', 'Sunset', ['Nature'], false], ['forest', 'Forest', ['Nature'], false]];
+    const interests = ['All', 'Space', 'Nature', 'Gaming', 'Abstract'].map((name) => ({ name, on: s.wpInterest === name, bg: s.wpInterest === name ? accent : '#1b2030', fg: s.wpInterest === name ? '#10131c' : '#f2f4fa', pick: () => this.setState({ wpInterest: name }) }));
+    const wpList = wps.filter(([id, n, ints, an]) => (s.wpInterest === 'All' || ints.includes(s.wpInterest)) && (!s.wpAnimOnly || an)).map(([id, name, ints, an]) => ({ name, cls: 'wp-' + id, custom: false, src: '', tag: an ? 'Animated' : 'Still', on: s.wp === id, ring: s.wp === id ? '#ffffff' : '#363d55', pick: () => this.setState({ wp: id }) }));
+    if (s.wpCustom) wpList.push({ name: 'My wallpaper', cls: '', custom: true, src: s.wpCustom, tag: 'Custom', on: s.wp === 'custom', ring: s.wp === 'custom' ? '#ffffff' : '#363d55', pick: () => this.setState({ wp: 'custom' }) });
+    const wpFiles = [['sunrise.jpg', '#ffb347', '#ff3d71'], ['mountains.png', '#2b5876', '#4e4376'], ['city-night.jpg', '#0f2027', '#2c5364'], ['abstract.png', '#8e2de2', '#4a00e0']].map(([name, a, b]) => {
+      const uri = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 90' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${a}'/><stop offset='1' stop-color='${b}'/></linearGradient></defs><rect width='160' height='90' fill='url(#g)'/><circle cx='118' cy='28' r='14' fill='rgba(255,255,255,.55)'/><path d='M0 90 L40 48 L70 72 L105 40 L160 90Z' fill='rgba(0,0,0,.35)'/></svg>`);
+      return { name, src: uri, pick: () => { if (this.state.usbW !== 'ready') return; this.setState({ usbW: 'upl' }); setTimeout(() => this.setState({ wpCustom: uri, wp: 'custom', usbW: 'ready' }), 1200); } };
+    });
+    const usbWMsgs = { idle: 'Plug in a USB drive to use your own wallpaper', scan: 'Looking for USB drive…', ready: 'USB DRIVE found. Choose a file.', upl: 'Uploading to console…' };
+    const reset = { bt: false, net: false, snd: false, ctl: false, tm: false, menu: false };
+    const doSignOut = () => {
+      if (this.state.authUid && window.parent !== window) {
+        window.parent.postMessage({ type: 'CONSOLE_AUTH_SIGNOUT' }, window.location.origin);
+      }
+      this.lastCloudSaved = null;
+      this.setState({ ...reset, authUid: null, authBusy: null, authError: null, user: null, tab: 'Games', asked: null, playing: null, invited: {} });
+    };
+    const menuItems = [['System settings', 'Settings'], ['Profile picture', 'Picture'], ['Account profile', 'Account'], ['Change wallpaper', 'Wallpaper']].map(([label, tab]) => ({ label, act: () => this.setState({ ...reset, tab }) }));
+    menuItems.push({ label: 'Sign out', act: doSignOut });
+    const avColors = [['Blue', '#2b3a8f'], ['Green', '#1f5c45'], ['Purple', '#7a2366'], ['Teal', '#1d5670'], ['Rust', '#8a3a1c'], ['Grey', '#4a5066']].map(([name, hex]) => ({ name, hex, on: s.avColor === hex, ring: s.avColor === hex ? '#ffffff' : 'transparent', pick: () => this.setState({ avColor: hex, avFace: null, avPhoto: null }) }));
+    const ctlSliders = [['Vibration strength', 'vib'], ['Joystick sensitivity', 'stick'], ['Trigger pressure', 'trig']].map(([label, key]) => ({ label, val: s[key], shown: s[key] + '%', set: (e) => this.setState({ [key]: Number(e.target.value) }) }));
+    const lights = [['Blue', '#2b6df0'], ['Red', '#f2392b'], ['Green', '#22b45a'], ['Purple', '#8b4bd8'], ['Orange', '#f5a21b'], ['White', '#f2f4fa']].map(([name, hex]) => ({ name, hex, on: s.light === hex, ring: s.light === hex ? '#ffffff' : 'transparent', pick: () => this.setState({ light: hex }) }));
+    const presets = { 'Standard': [50, 50], 'Bass boost': [85, 45], 'Deep bass': [95, 35], 'Surround': [60, 60], 'Voice': [30, 70], 'Cinema': [75, 65] };
+    const modes = Object.keys(presets).map((name) => ({ name, on: s.mode === name, bg: s.mode === name ? accent : '#1b2030', fg: s.mode === name ? '#10131c' : '#f2f4fa', pick: () => this.setState({ mode: name, bass: presets[name][0], treble: presets[name][1] }) }));
+    const sliders = [['Volume', 'vol'], ['Bass', 'bass'], ['Treble', 'treble']].map(([label, key]) => ({ label, val: s[key], shown: s[key] + '%', set: (e) => this.setState(key === 'vol' ? { vol: Number(e.target.value) } : { [key]: Number(e.target.value), mode: null }) }));
+    const networks = [['Home Wi-Fi', 'Secured · Strong signal'], ['Office Network', 'Secured · Good signal'], ['Cafe Guest', 'Open · Fair signal'], ['Neighbour 5G', 'Secured · Weak signal']].map(([name, kind]) => {
+      const st = s.nets[name];
+      const on = st === 'on';
+      return { name, status: on ? 'Connected' : st === 'busy' ? 'Connecting…' : kind, label: on ? 'Disconnect' : st === 'busy' ? 'Connecting…' : 'Connect', bg: on ? '#9fe8ff' : 'transparent', fg: on ? '#10131c' : '#9fe8ff', act: () => {
+        const cur = this.state.nets[name];
+        if (cur === 'busy') return;
+        if (cur === 'on') { this.setState({ nets: {} }); return; }
+        this.setState({ nets: { [name]: 'busy' } });
+        setTimeout(() => this.setState((p) => (p.nets[name] === 'busy' ? { nets: { [name]: 'on' } } : null)), 1500);
+      } };
+    });
+    const devices = [['Wireless Controller', 'Game controller'], ['Headset', 'Audio'], ['Keyboard', 'Input device'], ['Speaker', 'Audio'], ['Phone', 'Mobile device']].map(([name, kind]) => {
+      const st = s.devs[name];
+      const on = st === 'on';
+      return { name, status: on ? 'Connected' : st === 'busy' ? 'Connecting…' : kind + ' · Not connected', label: on ? 'Disconnect' : st === 'busy' ? 'Connecting…' : 'Connect', bg: on ? '#9fe8ff' : 'transparent', fg: on ? '#10131c' : '#9fe8ff', act: () => {
+        if (this.state.devs[name] === 'busy') return;
+        if (this.state.devs[name] === 'on') { this.setState((p) => ({ devs: { ...p.devs, [name]: undefined } })); return; }
+        this.setState((p) => ({ devs: { ...p.devs, [name]: 'busy' } }));
+        setTimeout(() => this.setState((p) => ({ devs: { ...p.devs, [name]: 'on' } })), 1500);
+      } };
+    });
+    const aiOn = !s.off['AI assistant'];
+    const dueMs = s.aiEvery * 60000;
+    const sinceBreak = s.now - s.lastBreak;
+    const fmtD = (ms) => (ms < 120000 ? Math.max(0, Math.ceil(ms / 1000)) + ' s' : Math.ceil(ms / 60000) + ' min');
+    const breakDue = aiOn && s.aiBreaks && s.user !== null && !s.intro && sinceBreak >= dueMs && s.now >= s.snooze;
+    const played = fmtD(s.now - s.started).replace(/^0 s$/, 'just started');
+    const toneIt = (x) => (s.aiTone === 'Brief' ? x.split('. ')[0].replace(/\.$/, '') + '.' : s.aiTone === 'Playful' ? x + ' Game on.' : x);
+    const aiReply = (q) => {
+      const l = q.toLowerCase();
+      const hours = (g) => parseInt((g[1].match(/(\d+) hours/) || [0, 0])[1], 10);
+      const top = games.slice().sort((x, y) => hours(y) - hours(x))[0];
+      const fresh = games.filter((g) => g.info.includes('not played yet'));
+      const online = friends.filter((f) => f.status.startsWith('Online')).map((f) => f.name);
+      if (/break|rest|tired|how long|played for|play time/.test(l)) return breakDue ? 'You are due a break now. Stretch and rest your eyes for ' + s.aiLen + ' minutes.' : s.aiBreaks ? 'You have played for ' + played + '. Your next break is in ' + fmtD(dueMs - sinceBreak) + '.' : 'Break reminders are off. You have played for ' + played + '. You can turn reminders on in Settings, AI assistant.';
+      if (/play|game|recommend|suggest|bored/.test(l)) return (fresh.length ? 'You have ' + fresh[0].name + ' installed and not played yet. ' : '') + 'Try ' + top.name + ', your most played game, or Star Drift for something fast.';
+      if (/friend|online|who/.test(l)) return online.length ? online.join(', ').replace(/, ([^,]*)$/, ' and $1') + (online.length > 1 ? ' are' : ' is') + ' online right now.' : 'Nobody is online right now.';
+      if (/time|clock|date|zone/.test(l)) return 'It is ' + new Date(s.now).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: s.h12, timeZone: s.tz === 'auto' ? undefined : s.tz }) + '. You can change the time zone in Settings, Time.';
+      if (/sound|volume|bass|treble/.test(l)) return 'Volume is at ' + s.vol + '%, bass ' + s.bass + ' and treble ' + s.treble + '. Change them in Settings, Sound.';
+      if (/wallpaper|background/.test(l)) return 'Open the avatar menu in the top corner and choose Change wallpaper.';
+      if (/setting|help|how do i/.test(l)) return 'Open the Settings tab to change sound, network, controller, time and my own options.';
+      if (/^(hi|hello|hey)\b/.test(l)) return 'Hi ' + s.user + '. I am ' + s.aiName + '. Ask me about games, friends or breaks.';
+      return 'I can help with games, friends, breaks, time and settings. Try asking what to play.';
+    };
+    const speak = (x) => { try { if (s.aiVoice && window.speechSynthesis) { window.speechSynthesis.cancel(); window.speechSynthesis.speak(new SpeechSynthesisUtterance(x)); } } catch (e) {} };
+    const sendMsg = (text) => {
+      const q = (text || '').trim(); if (!q || this.state.typing) return;
+      this.setState((p) => ({ chat: [...p.chat, { from: 'me', text: q }], draft: '', typing: true }));
+      setTimeout(() => { const a = toneIt(aiReply(q)); speak(a); this.setState((p) => ({ chat: [...p.chat, { from: 'ai', text: a }], typing: false })); }, 700);
+    };
+    const AI_DEFAULTS = { aiName: 'Nova', aiTone: 'Friendly', aiBreaks: true, aiEvery: 60, aiLen: 5, aiSuggest: true, aiVoice: false, aiMemory: true };
+    const opts = (key, list) => list.map(([name, v]) => ({ name, on: s[key] === v, bg: s[key] === v ? accent : '#10131c', fg: s[key] === v ? '#10131c' : '#f2f4fa', pick: () => this.setState({ [key]: v }) }));
+    const onOff = (key) => opts(key, [['On', true], ['Off', false]]);
+    const greeting = { from: 'ai', text: toneIt('Hi ' + s.user + '. I am ' + s.aiName + '. Ask me about games, friends or breaks.') };
+    const msgs = [greeting, ...s.chat].reverse().map((m) => ({ text: m.text, align: m.from === 'me' ? 'flex-end' : 'flex-start', bg: m.from === 'me' ? '#363d55' : '#10131c' }));
+    const replies = [
+      ['What should I play?', 'Try Moss Kingdom. It is the game you have played most.'],
+      ['Who is online?', 'Asha, Ravi and Mei are online right now.'],
+      ['Help with settings', 'Open the Settings tab to change sound, notifications or vibration.']
+    ];
+    const prompts = ['What should I play?', 'Who is online?', 'Do I need a break?', 'Help with settings'].map((q) => ({ q, ask: () => sendMsg(q) }));
+    const asked = s.asked !== null;
+    return {
+      prompts, asked, aiOn, aiOff: !aiOn, aiTitle: aiOn ? s.aiName : 'AI assistant', aiName: s.aiName, aiSuggest: s.aiSuggest, msgs, typing: s.typing, draft: s.draft,
+      dot: breakDue ? '#ffb347' : '#5fd08a', status: s.aiBreaks ? (breakDue ? 'Break due' : 'Playing ' + played + ' \u00b7 break in ' + fmtD(dueMs - sinceBreak)) : 'Playing ' + played,
+      onDraft: (e) => this.setState({ draft: e.target.value }), onKey: (e) => { if (e.key === 'Enter') sendMsg(this.state.draft); }, send: () => sendMsg(this.state.draft),
+      aiTurnOn: () => this.setState({ off: { ...s.off, 'AI assistant': false } }),
+      breakDue, breakText: 'You have played for ' + played + '. Rest your eyes and stretch for ' + s.aiLen + ' minutes.',
+      takeBreak: () => this.setState((p) => ({ lastBreak: Date.now(), snooze: 0, chat: [...p.chat, { from: 'ai', text: toneIt('Good call. Stretch, drink some water and rest for ' + p.aiLen + ' minutes. I will remind you again in ' + fmtD(p.aiEvery * 60000) + '.') }] })),
+      snoozeBreak: () => this.setState({ snooze: Date.now() + 600000 }),
+      oName: opts('aiName', [['Nova', 'Nova'], ['Pixel', 'Pixel'], ['Echo', 'Echo']]), oTone: opts('aiTone', [['Friendly', 'Friendly'], ['Brief', 'Brief'], ['Playful', 'Playful']]),
+      oBreaks: onOff('aiBreaks'), oEvery: opts('aiEvery', [['1 min test', 1], ['30 min', 30], ['60 min', 60], ['90 min', 90]]), oLen: opts('aiLen', [['5 min', 5], ['10 min', 10], ['15 min', 15]]),
+      oSuggest: onOff('aiSuggest'), oVoice: onOff('aiVoice'), oMemory: onOff('aiMemory'),
+      clearChat: () => this.setState({ chat: [] }), resetAi: () => this.setState({ ...AI_DEFAULTS }),
+      store, isStore: s.tab === 'Store',
+      user: s.user, signedIn: s.user !== null, signedOut: !s.intro && s.user === null,
+      isIntro: s.intro, skipIntro: () => this.setState({ intro: false }),
+      hasAuthError: !!s.authError, authError: s.authError || '',
+      accounts: [
+        ['Google', "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='#4285F4' d='M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z'/><path fill='#34A853' d='M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.9-2.1-6.8-5H1.2v3.1C3.2 21.4 7.3 24 12 24z'/><path fill='#FBBC05' d='M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.2C.4 8.2 0 10.1 0 12s.4 3.8 1.2 5.4l4-3.1z'/><path fill='#EA4335' d='M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.3 0 3.2 2.6 1.2 6.6l4 3.1c.9-2.9 3.6-4.9 6.8-4.9z'/></svg>"]
+      ].map(([name, icon]) => ({
+        logo: 'data:image/svg+xml;utf8,' + encodeURIComponent(icon),
+        label: s.authBusy === name ? 'Signing in…' : 'Continue with ' + name,
+        signIn: () => {
+          if (s.authBusy) return;
+          if (window.parent !== window) {
+            this.setState({ authBusy: name, authError: null });
+            window.parent.postMessage({ type: 'CONSOLE_AUTH_SIGNIN', provider: name }, window.location.origin);
+          } else {
+            this.setState({ user: name + ' player', authError: null });
+          }
+        },
+      })),
+      signOut: doSignOut,
+      profiles: [['Player One', '#2b3a8f'], ['Player Two', '#1f5c45'], ['Guest', '#4a5066']].map(([name, color]) => ({ name, color, initial: name[0], signIn: () => this.setState({ user: name, authUid: null, authError: null }) })),
+      question: asked ? replies[s.asked][0] : '',
+      answer: asked ? replies[s.asked][1] : 'Hi ' + s.user + '. How can I help?',
+      isAssistant: s.tab === 'Assistant',
+      caption: faceDefs[vIdx][0] + ' \u00b7 ' + moods[vIdx], bigSrc: faces[vIdx].src,
+      avatarSrc, hasPic: !!avatarSrc, noPic: !avatarSrc, faces, files: sampleFiles, usbMsg: usbMsgs[s.usb], usbIdle: s.usb === 'idle' || s.usb === 'scan', usbShow: s.usb === 'ready' || s.usb === 'upl', usbEject: s.usb === 'ready',
+      usbStart: () => { if (this.state.usb !== 'idle') return; this.setState({ usb: 'scan' }); setTimeout(() => this.setState((p) => (p.usb === 'scan' ? { usb: 'ready' } : null)), 1500); },
+      usbClose: () => this.setState({ usb: 'idle' }),
+      onFile: (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => this.setState({ avPhoto: r.result, avFace: null }); r.readAsDataURL(f); },
+      isWallpaper: s.tab === 'Wallpaper', wpClass: s.wp === 'custom' ? '' : 'wp-' + s.wp, wpIsCustom: s.wp === 'custom' && !!s.wpCustom, wpCustom: s.wpCustom, interests, wpList,
+      animOnly: { on: s.wpAnimOnly, bg: s.wpAnimOnly ? accent : '#1b2030', fg: s.wpAnimOnly ? '#10131c' : '#f2f4fa', pick: () => this.setState({ wpAnimOnly: !s.wpAnimOnly }) },
+      wpFiles, usbWMsg: usbWMsgs[s.usbW], usbWIdle: s.usbW === 'idle' || s.usbW === 'scan', usbWShow: s.usbW === 'ready' || s.usbW === 'upl', usbWEject: s.usbW === 'ready',
+      usbWStart: () => { if (this.state.usbW !== 'idle') return; this.setState({ usbW: 'scan' }); setTimeout(() => this.setState((p) => (p.usbW === 'scan' ? { usbW: 'ready' } : null)), 1500); },
+      usbWClose: () => this.setState({ usbW: 'idle' }),
+      onWpFile: (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => this.setState({ wpCustom: r.result, wp: 'custom' }); r.readAsDataURL(f); },
+      initial: (s.user || '?')[0], avColor: s.avColor, menuOpen: s.menu, toggleMenu: () => this.setState({ menu: !s.menu }), menuItems, avColors,
+      isAccount: s.tab === 'Account', isPicture: s.tab === 'Picture', setName: (e) => this.setState({ user: e.target.value }),
+      clock: new Date(s.now).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: s.h12, timeZone: s.tz === 'auto' ? undefined : s.tz }),
+      goGames: () => this.setState({ tab: 'Games', bt: false, net: false, snd: false, ctl: false, tm: false }),
+      devices, closeBt: () => this.setState({ bt: false }),
+      isController: s.tab === 'Settings' && s.ctl, ctlSliders, lights, light: s.light, closeCtl: () => this.setState({ ctl: false }),
+      isTime: s.tab === 'Settings' && s.tm, zones, fmts, closeTm: () => this.setState({ tm: false }),
+      isSound: s.tab === 'Settings' && s.snd, modes, sliders, closeSnd: () => this.setState({ snd: false }),
+      isNetwork: s.tab === 'Settings' && s.net, netOn: !s.off['Network'], netOff: !!s.off['Network'], networks, closeNet: () => this.setState({ net: false }),
+      isBluetooth: s.tab === 'Settings' && s.bt, btOn: !s.off['Bluetooth'], btOff: !!s.off['Bluetooth'],
+      tabs, games, friends, settings, game: games[s.game],
+      isGames: s.tab === 'Games', isFriends: s.tab === 'Friends', isSettings: s.tab === 'Settings' && !s.bt && !s.net && !s.snd && !s.ctl && !s.tm,
+      playLabel: s.playing === s.game ? 'Starting…' : 'Play',
+      play: () => this.setState({ playing: s.game })
+    };
+  }
+}
+</script>
+</body>
+</html>

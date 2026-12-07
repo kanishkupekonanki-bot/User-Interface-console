@@ -1,0 +1,6 @@
+{
+  "name": "Game Console UI",
+  "description": "Console home interface migrated from kanishkupekonanki-bot/game-console-ui.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
